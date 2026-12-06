@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>제미의 성경 비유 퀴즈 📖</title>
+
+  <!-- =========================================================
+       [카카오톡 미리보기 카드(OG 태그) 설정 영역]
+       Vercel 배포 후 발급받은 실제 주소와 썸네일 이미지 주소를 넣으세요.
+       ========================================================= -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="dc_jemi_note 성경 묵상" />
+  <meta property="og:title" content="오늘의 성경 비유 퀴즈 📖 (개역한글)" />
+  <meta property="og:description" content="성경 속 숨은 비유와 성경의 짝을 맞춰보세요! 5문제 풀고 내 말씀 점수를 확인해 보세요." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&h=630&q=80" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root {
+      --bg-grad-start: #fdfbfb;
+      --bg-grad-end: #ebedee;
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --accent: #d97706;
+      --accent-light: #fffbeb;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+      --card-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: linear-gradient(135deg, #f5f3ff 0%, #fef3c7 50%, #e0e7ff 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--text-main);
+    }
+
+    .app-wrap {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 32px rgba(30, 41, 59, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 시작 화면 */
+    .badge-top {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 25px;
+      line-height: 1.35;
+      margin: 0 0 12px 0;
+      color: #0f172a;
+      word-break: keep-all;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-sub);
+      margin: 0 0 24px 0;
+      word-break: keep-all;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.6;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 버튼 공통 */
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-kakao {
+      background: #fee500;
+      color: #191919;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(254, 229, 0, 0.35);
+    }
+
+    .btn-outline {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    /* 퀴즈 진행 화면 */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 20%;
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 18.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 0 20px 0;
+      color: #0f172a;
+      word-break: keep-all;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    /* 해설 카드 (개역한글 + 비유 풀이) */
+    .explanation-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .exp-result-badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .exp-verse {
+      background: #ffffff;
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #1e293b;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .exp-verse strong {
+      display: block;
+      color: var(--accent);
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+
+    .exp-parable {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #334155;
+      word-break: keep-all;
+    }
+
+    .exp-parable strong {
+      color: #0f172a;
+    }
+
+    /* 결과 화면 */
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 18px auto;
+      border: 4px solid #c7d2fe;
+    }
+
+    .score-num {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .result-title {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .result-desc {
+      text-align: center;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-sub);
+      margin-bottom: 24px;
+      word-break: keep-all;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .footer-brand {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrap">
+    <!-- 1. 시작 화면 -->
+    <div id="start-screen" class="card">
+      <span class="badge-top">📖 개역한글 · 성경의 짝 비유 풀이</span>
+      <h1>오늘의 성경 비유 퀴즈</h1>
+      <p class="subtitle">
+        성경 속 깊은 뜻을 품은 비유와 상징, 얼마나 정확히 알고 계신가요? 말씀의 짝을 찾아 5문제를 풀어보세요!
+      </p>
+      <div class="info-box">
+        ✅ <strong>총 5문제</strong> (창세기 & 핵심 비유편)<br />
+        ✅ 문제마다 <strong>개역한글 본문</strong>과 <strong>비유 풀이 해설</strong> 제공<br />
+        ✅ 다 푼 뒤 <strong>카카오톡</strong>으로 지인에게 바로 공유 가능
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">퀴즈 시작하기 👉</button>
+    </div>
+
+    <!-- 2. 퀴즈 화면 -->
+    <div id="quiz-screen" class="card" style="display: none;">
+      <div class="progress-header">
+        <span id="q-counter">문제 1 / 5</span>
+        <span id="score-badge">현재 점수: 0점</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progress-fill" class="progress-bar-fill"></div>
+      </div>
+
+      <h2 id="question-text" class="question-text"></h2>
+      <div id="options-list" class="options-list"></div>
+
+      <!-- 정답 선택 후 나타나는 해설 영역 -->
+      <div id="explanation-box" class="explanation-box">
+        <span id="exp-result-badge" class="exp-result-badge"></span>
+        <div class="exp-verse">
+          <strong id="exp-ref"></strong>
+          <span id="exp-verse-text"></span>
+        </div>
+        <div class="exp-parable">
+          <strong>💡 성경의 짝 & 비유 풀이:</strong><br />
+          <span id="exp-parable-text"></span>
+        </div>
+        <button id="next-btn" class="btn btn-primary" style="margin-top: 16px;" onclick="nextQuestion()">다음 문제로 ➡️</button>
+      </div>
+    </div>
+
+    <!-- 3. 결과 화면 -->
+    <div id="result-screen" class="card" style="display: none;">
+      <div class="score-circle">
+        <span id="final-score" class="score-num">100점</span>
+        <span id="final-correct" class="score-label">5 / 5 정답</span>
+      </div>
+      <h2 id="result-title" class="result-title"></h2>
+      <p id="result-desc" class="result-desc"></p>
+
+      <button class="btn btn-kakao" onclick="shareQuiz()">💬 카톡방에 퀴즈 링크 공유하기</button>
+      <button class="btn btn-outline" onclick="restartQuiz()">🔄 처음부터 다시 풀기</button>
+    </div>
+
+    <div class="footer-brand">오늘을 여는 한 마디 · dc_jemi_note</div>
+  </div>
+
+  <div id="toast" class="toast">링크가 복사되었습니다! 카톡방에 붙여넣기 하세요.</div>
+
+  <script>
+    // =========================================================
+    // [퀴즈 데이터 수정 영역]
+    // 나중에 문제를 바꾸고 싶을 때 아래 5개 항목의 내용만 수정하세요!
+    // answer는 정답 번호(0부터 시작: 0=첫번째, 1=두번째, 2=세번째, 3=네번째)
+    // =========================================================
+    const QUIZ_DATA = [
+      {
+        question: "Q1. 창세기 1장에서 하나님이 첫째 날 창조하신 '빛'이 영적으로 상징하는 성경의 짝은 무엇일까요?",
+        options: [
+          "해와 달의 자연 광선",
+          "하나님의 생명의 말씀과 진리",
+          "사람의 이성과 지혜",
+          "제단의 번제불"
+        ],
+        answer: 1,
+        ref: "창세기 1:3 / 시편 119:105 (개역한글)",
+        verse: "하나님이 가라사대 빛이 있으라 하시매 빛이 있었고 (창 1:3) / 주의 말씀은 내 발에 등이요 내 길에 빛이니이다 (시 119:105)",
+        parable: "해와 달(광명)은 넷째 날에 만들어졌습니다. 따라서 첫째 날 흑암(무지) 가운데 비추신 '빛'은 영적인 어두움을 밝히는 하나님의 생명의 말씀을 뜻합니다."
+      },
+      {
+        question: "Q2. 창세기 2장에서 에덴에서 발원하여 동산을 적시고 네 근원으로 갈라진 '강(물)'은 무엇을 비유할까요?",
+        options: [
+          "세상의 풍부한 재물",
+          "사람의 흘리는 땀과 수고",
+          "생명을 살리는 하나님의 말씀과 성령",
+          "노아 시대의 홍수 심판"
+        ],
+        answer: 2,
+        ref: "창세기 2:10 / 요한복음 7:38 (개역한글)",
+        verse: "강이 에덴에서 발원하여 동산을 적시고 거기서부터 갈라져 네 근원이 되었으니 (창 2:10) / 나를 믿는 자는 성경에 이름과 같이 그 배에서 생수의 강이 흘러나리라 하시니 (요 7:38)",
+        parable: "성경에서 메마른 심령을 적시고 열매를 맺게 하는 '강과 생수'는 하나님 보좌로부터 흘러나오는 생명수의 말씀을 상징합니다."
+      },
+      {
+        question: "Q3. 예수님께서 뿌리는 자의 비유에서 밭에 뿌려진 '씨'는 무엇이라고 직접 풀이해 주셨을까요?",
+        options: [
+          "하나님의 말씀",
+          "성도의 선한 행실",
+          "물질의 축복",
+          "회개의 눈물"
+        ],
+        answer: 0,
+        ref: "누가복음 8:11 (개역한글)",
+        verse: "이 비유는 이러하니라 씨는 하나님의 말씀이요 (눅 8:11)",
+        parable: "씨 속에 생명이 담겨 있듯, 하나님의 말씀(씨)이 사람 마음(밭)에 심겨 자라날 때 비로소 하나님의 자녀로 거듭나게 됩니다."
+      },
+      {
+        question: "Q4. 마태복음 25장의 열 처녀 비유에서 슬기로운 다섯 처녀가 등불과 함께 따로 준비한 '기름'의 짝은 무엇일까요?",
+        options: [
+          "값비싼 향유 옥합",
+          "성령과 말씀의 준비된 믿음",
+          "예루살렘 성전의 제물",
+          "세상의 높은 지위"
+        ],
+        answer: 1,
+        ref: "마태복음 25:4 / 스가랴 4:6 (개역한글)",
+        verse: "슬기 있는 자들은 그릇에 기름을 담아 등과 함께 가져갔더니 (마 25:4) / 이는 힘으로 되지 아니하며 능으로 되지 아니하고 오직 나의 신으로 되느니라 (슥 4:6)",
+        parable: "등불이 말씀의 빛을 비추려면 반드시 기름이 필요하듯, 신랑 되신 주님을 맞이하기 위해 성령과 말씀으로 채워진 준비된 신앙을 뜻합니다."
+      },
+      {
+        question: "Q5. 창세기 4장에서 가인의 제사는 열납되지 않고 아벨의 제사만 하나님께 열납된 근본적인 이유는 무엇일까요?",
+        options: [
+          "아벨이 더 많은 양을 바쳤기 때문에",
+          "가인이 농사일을 게을리했기 때문에",
+          "하나님의 뜻과 믿음으로 드린 피의 제사였기 때문에",
+          "아벨이 동생이었기 때문에"
+        ],
+        answer: 2,
+        ref: "창세기 4:4 / 히브리서 11:4 (개역한글)",
+        verse: "여호와께서 아벨과 그 제물은 열납하셨으나 (창 4:4) / 믿음으로 아벨은 가인보다 더 나은 제사를 하나님께 드림으로 의로운 자라 하시는 증거를 얻었으니 (히 11:4)",
+        parable: "범죄한 인간이 하나님께 나아가는 길은 자기 의(땅의 소산)가 아니라, 장차 오실 어린 양 예수 그리스도의 보혈을 예표하는 믿음의 제사에 있음을 보여줍니다."
+      }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function startQuiz() {
+      currentIdx = 0;
+      score = 0;
+      document.getElementById("start-screen").style.display = "none";
+      document.getElementById("result-screen").style.display = "none";
+      document.getElementById("quiz-screen").style.display = "block";
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUIZ_DATA[currentIdx];
+      const total = QUIZ_DATA.length;
+
+      document.getElementById("q-counter").textContent = `문제 ${currentIdx + 1} / ${total}`;
+      document.getElementById("score-badge").textContent = `현재 점수: ${score}점`;
+      document.getElementById("progress-fill").style.width = `${((currentIdx + 1) / total) * 100}%`;
+      document.getElementById("question-text").textContent = q.question;
+
+      const optionsList = document.getElementById("options-list");
+      optionsList.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = `${idx + 1}. ${opt}`;
+        btn.onclick = () => selectAnswer(idx);
+        optionsList.appendChild(btn);
+      });
+
+      document.getElementById("explanation-box").style.display = "none";
+    }
+
+    function selectAnswer(selectedIdx) {
+      const q = QUIZ_DATA[currentIdx];
+      const buttons = document.querySelectorAll(".option-btn");
+      const isCorrect = selectedIdx === q.answer;
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.answer) {
+          btn.classList.add("correct");
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      const badge = document.getElementById("exp-result-badge");
+      if (isCorrect) {
+        score += 20;
+        document.getElementById("score-badge").textContent = `현재 점수: ${score}점`;
+        badge.textContent = "⭕ 정답입니다! 말씀의 짝을 정확히 찾으셨네요.";
+        badge.style.background = "#dcfce7";
+        badge.style.color = "#15803d";
+      } else {
+        badge.textContent = `❌ 아쉽네요! 정답은 ${q.answer + 1}번입니다.`;
+        badge.style.background = "#fee2e2";
+        badge.style.color = "#b91c1c";
+      }
+
+      document.getElementById("exp-ref").textContent = `📜 ${q.ref}`;
+      document.getElementById("exp-verse-text").textContent = q.verse;
+      document.getElementById("exp-parable-text").textContent = q.parable;
+
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.textContent = currentIdx === QUIZ_DATA.length - 1 ? "최종 결과 확인하기 🏆" : "다음 문제로 ➡️";
+      document.getElementById("explanation-box").style.display = "block";
+    }
+
+    function nextQuestion() {
+      currentIdx++;
+      if (currentIdx < QUIZ_DATA.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz-screen").style.display = "none";
+      document.getElementById("result-screen").style.display = "block";
+
+      const correctCount = score / 20;
+      document.getElementById("final-score").textContent = `${score}점`;
+      document.getElementById("final-correct").textContent = `${correctCount} / ${QUIZ_DATA.length} 정답`;
+
+      let title = "";
+      let desc = "";
+
+      if (score === 100) {
+        title = "👑 말씀의 반석 위에 선 지혜자!";
+        desc = "모든 비유의 짝을 완벽하게 깨닫고 계시네요! 오늘 묵상한 말씀이 하루의 빛이 되시길 축복합니다.";
+      } else if (score >= 60) {
+        title = "🌿 말씀의 씨앗이 자라는 묵상가!";
+        desc = "핵심 비유를 잘 이해하고 계세요. 해설로 본 개역한글 성구들을 한 번 더 묵상해 보시면 더욱 깊어집니다.";
+      } else {
+        title = "🌱 오늘 새롭게 말씀의 짝을 만난 분!";
+        desc = "비유의 뜻을 하나씩 알아가는 기쁨이 크죠! 아래 버튼으로 다시 풀면서 말씀의 짝을 익혀보세요.";
+      }
+
+      document.getElementById("result-title").textContent = title;
+      document.getElementById("result-desc").textContent = desc;
+    }
+
+    function restartQuiz() {
+      startQuiz();
+    }
+
+    function shareQuiz() {
+      const shareUrl = window.location.href;
+      const shareText = `[오늘의 성경 비유 퀴즈 📖]\n성경 속 숨은 비유와 성경의 짝을 맞춰보세요!\n${shareUrl}`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: "오늘의 성경 비유 퀴즈 📖",
+          text: "성경 속 숨은 비유와 성경의 짝을 맞춰보세요!",
+          url: shareUrl
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(shareText).then(() => {
+          showToast();
+        }).catch(() => {
+          prompt("아래 주소를 복사해서 카톡방에 붙여넣기 하세요:", shareUrl);
+        });
+      }
+    }
+
+    function showToast() {
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+  </script>
+</body>
+</html>
